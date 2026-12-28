@@ -1,48 +1,25 @@
-name: Compilar APK Control Vehicular
+[app]
+title = Control Vehicular
+package.name = controlvehicular
+package.domain = org.vehiculo
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas,json
+version = 1.0
 
-on:
-  push:
-    branches: [ "main", "master" ]
-  workflow_dispatch:
+requirements = python3,kivy==2.3.0,plyer
 
-jobs:
-  build-android:
-    runs-on: ubuntu-22.04
+orientation = landscape
+fullscreen = 1
 
-    steps:
-      - name: Descargar código del repositorio
-        uses: actions/checkout@v4
+android.permissions = INTERNET,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION
+android.api = 33
+android.minapi = 21
+android.sdk_path = /usr/local/lib/android/sdk
+android.ndk_path = /usr/local/lib/android/sdk/ndk/25.2.9519653
+android.accept_sdk_license = True
+android.archs = arm64-v8a,armeabi-v7a
+android.allow_backup = True
 
-      - name: Configurar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Instalar dependencias del sistema para Buildozer
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            build-essential git zip unzip openjdk-17-jdk python3-pip \
-            autoconf libtool pkg-config zlib1g-dev libncurses5-dev \
-            libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
-
-      - name: Instalar Buildozer y Cython
-        run: |
-          pip install --upgrade pip setuptools wheel
-          pip install buildozer==1.5.0 cython==0.29.36
-
-      - name: Preparar rutas de Android SDK y NDK
-        run: |
-          sudo ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest /usr/local/lib/android/sdk/tools
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
-            "platforms;android-33" "build-tools;34.0.0" "ndk;25.2.9519653"
-
-      - name: Compilar APK con Buildozer
-        run: |
-          buildozer -v android debug
-
-      - name: Subir APK generado
-        uses: actions/upload-artifact@v4
-        with:
-          name: ControlVehicular-APK
-          path: bin/*.apk
+[buildozer]
+log_level = 2
+warn_on_root = 0
