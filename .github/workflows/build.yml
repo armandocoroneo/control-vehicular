@@ -31,16 +31,15 @@ jobs:
           pip install --upgrade pip setuptools wheel
           pip install buildozer==1.5.0 cython==0.29.36
 
-      - name: Configurar Android SDK estable (Build-Tools 34.0.0)
+      - name: Preparar rutas de Android SDK y NDK
         run: |
-          mkdir -p ~/.buildozer/android/platform
-          ln -sfn /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
+          sudo ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest /usr/local/lib/android/sdk/tools
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
             "platforms;android-33" "build-tools;34.0.0" "ndk;25.2.9519653"
 
       - name: Compilar APK con Buildozer
         run: |
-          yes | buildozer -v android debug
+          buildozer -v android debug
 
       - name: Subir APK generado
         uses: actions/upload-artifact@v4
