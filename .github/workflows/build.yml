@@ -9,6 +9,14 @@ jobs:
   build-android:
     runs-on: ubuntu-22.04
 
+    env:
+      ANDROIDSDK: /usr/local/lib/android/sdk
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROIDNDK: /usr/local/lib/android/sdk/ndk/25.2.9519653
+      ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/25.2.9519653
+      ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/25.2.9519653
+
     steps:
       - name: Descargar código del repositorio
         uses: actions/checkout@v4
@@ -24,14 +32,15 @@ jobs:
           sudo apt-get install -y \
             build-essential git zip unzip openjdk-17-jdk python3-pip \
             autoconf libtool pkg-config zlib1g-dev libncurses5-dev \
-            libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
+            libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake \
+            patch
 
       - name: Instalar Buildozer y Cython
         run: |
           pip install --upgrade pip setuptools wheel
           pip install buildozer==1.5.0 cython==0.29.36
 
-      - name: Preparar rutas de Android SDK y NDK
+      - name: Preparar rutas de Android SDK y NDK 25
         run: |
           sudo ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest /usr/local/lib/android/sdk/tools
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
