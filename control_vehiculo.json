@@ -1,0 +1,19 @@
+{
+  "combustible": [
+    {
+      "id": 1,
+      "fecha": "2026-12-27 22:58",
+      "anio": 2026,
+      "mes": 12,
+      "precio_litro": 6.96,
+      "monto": 200.0,
+      "litros": 28.7356
+    }
+  ],
+  "notas": [],
+  "config": {
+    "precio_litro": 6.96,
+    "km_total": 0.0
+  },
+  "km_mensual": {}
+}
