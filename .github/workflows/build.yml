@@ -21,16 +21,22 @@ jobs:
       - name: Descargar código del repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Python
+      - name: Configurar Python 3.10
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
+
+      - name: Configurar Java 17 (requerido por Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
 
       - name: Instalar dependencias del sistema para Buildozer
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential git zip unzip openjdk-17-jdk python3-pip \
+            build-essential git zip unzip python3-pip \
             autoconf libtool pkg-config zlib1g-dev libncurses5-dev \
             libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake \
             patch
@@ -48,7 +54,14 @@ jobs:
 
       - name: Compilar APK con Buildozer
         run: |
-          buildozer -v android debug
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee buildozer.log
+
+      - name: Mostrar error exacto si falla
+        if: failure()
+        run: |
+          echo "=== ÚLTIMAS LÍNEAS DEL ERROR ==="
+          grep -B 15 -A 5 "Command failed:" buildozer.log || tail -n 50 buildozer.log
 
       - name: Subir APK generado
         uses: actions/upload-artifact@v4
